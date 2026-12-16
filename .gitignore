@@ -1,5 +1,5 @@
-node_modules/
-coverage/
-*.tgz
-.chan-skills/
+/capabilities/*
+!/capabilities/.gitkeep
+__pycache__/
+*.pyc
 .DS_Store

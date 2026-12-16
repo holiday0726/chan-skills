@@ -1,0 +1,46 @@
+{
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "instructions": "문체 교정은 chan-humanizer만 사용한다. 수치와 고유명사를 보존한다. 요청한 결과만 제공한다. 이미지 생성, 도식, 문서 삽화와 웹 디자인은 시작 전에 {catalog}/references/visual-design.md를 읽고 생성 프롬프트와 검수에 적용한다. 디자인용 HTML은 브리프에 따른 무드보드 3안과 서체, 색상 방향을 사용자에게 제안하고 확정받은 뒤 구현한다. 최종 출력은 35개 항목으로 검수한다. 제목 위 미니 라벨, 제목 한 단어 이탤릭, 장식 번호, 전면 카드 배치, 링크와 버튼의 반복 화살표, 대구 슬로건을 금지한다. 문서 작성과 부분 수정, 게시 전 교정에 chan-humanizer를 적용한다.",
+  "allowed_engines": [
+    "codex",
+    "antigravity"
+  ],
+  "required": [
+    "chan-humanizer"
+  ],
+  "conditional": {
+    "officecli": [
+      "officecli",
+      "ppt",
+      "ppsx",
+      "docx",
+      "xlsx",
+      "슬라이드",
+      "발표자료",
+      "발표 자료",
+      "엑셀",
+      "워드",
+      "오피스",
+      "스프레드시트",
+      "파워포인트",
+      "표도 확인",
+      "표 검수",
+      "표를 확인",
+      "Office 파일",
+      "office 파일"
+    ],
+    "archify": [
+      "구성도",
+      "아키텍처",
+      "흐름도",
+      "archify"
+    ],
+    "anatomy": [
+      "분해도",
+      "anatomy"
+    ]
+  },
+  "antigravity_model": "gemini-4-neon-high"
+}

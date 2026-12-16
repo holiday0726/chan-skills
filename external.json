@@ -1,59 +1,112 @@
 {
-  "skills": {
-    "chan-humanizer": {
+  "skills": [
+    {
+      "name": "chan-humanizer",
       "repo": "https://github.com/holiday0726/chan-humanizer.git",
-      "path": "skills/chan-humanizer",
+      "subpath": "skills/chan-humanizer",
       "ref": "2b78faab3b4d9d9e3bddaf6796f1d05d8e64fffa"
     },
-    "scene-video": {
+    {
+      "name": "scene-video",
       "repo": "https://github.com/holiday0726/scene-video.git",
-      "path": ".",
+      "subpath": ".",
       "ref": "3529eaf127680232a7a1408bd9265bf33b5bf61b"
     },
-    "officecli": {
+    {
+      "name": "officecli",
       "repo": "https://github.com/iOfficeAI/OfficeCLI.git",
-      "path": "skills/officecli",
+      "subpath": "skills/officecli",
       "ref": "b7f745c47e596795ca699e083dc23a43eed23c88"
     },
-    "archify": {
+    {
+      "name": "archify",
       "repo": "https://github.com/tt-a1i/archify.git",
-      "path": "archify",
+      "subpath": "archify",
       "ref": "694919b8b402137380e97b4f65f0f9ae244cf622"
     },
-    "hyperframes": {
+    {
+      "name": "hyperframes",
       "repo": "https://github.com/heygen-com/hyperframes.git",
-      "path": "skills/hyperframes",
+      "subpath": "skills/hyperframes",
       "ref": "5cbd5ef030284ca0bcb43fbf746e8427b165b994"
     },
-    "hyperframes-cli": {
+    {
+      "name": "hyperframes-cli",
       "repo": "https://github.com/heygen-com/hyperframes.git",
-      "path": "skills/hyperframes-cli",
+      "subpath": "skills/hyperframes-cli",
       "ref": "5cbd5ef030284ca0bcb43fbf746e8427b165b994"
     },
-    "hyperframes-registry": {
+    {
+      "name": "hyperframes-registry",
       "repo": "https://github.com/heygen-com/hyperframes.git",
-      "path": "skills/hyperframes-registry",
+      "subpath": "skills/hyperframes-registry",
       "ref": "5cbd5ef030284ca0bcb43fbf746e8427b165b994"
     },
-    "media-use": {
+    {
+      "name": "media-use",
       "repo": "https://github.com/heygen-com/hyperframes.git",
-      "path": "skills/media-use",
+      "subpath": "skills/media-use",
       "ref": "5cbd5ef030284ca0bcb43fbf746e8427b165b994"
     },
-    "anatomy": {
+    {
+      "name": "anatomy",
       "repo": "https://github.com/wheresryan22/anatomy.git",
-      "path": ".",
+      "subpath": ".",
       "ref": "0e3ace91cae8249a0fe700aa0b6571087a6ebfee"
     },
-    "find-skills": {
+    {
+      "name": "find-skills",
       "repo": "https://github.com/vercel-labs/skills.git",
-      "path": "skills/find-skills",
+      "subpath": "skills/find-skills",
       "ref": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4"
     },
-    "hallmark": {
+    {
+      "name": "hallmark",
       "repo": "https://github.com/nutlope/hallmark.git",
-      "path": "skills/hallmark",
+      "subpath": "skills/hallmark",
       "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+    },
+    {
+      "name": "orchestration",
+      "repo": "https://github.com/stablyai/orca.git",
+      "subpath": "skills/orchestration",
+      "ref": "12d744f2531e74f1d609e8259fcc58087ba6657c"
+    },
+    {
+      "name": "design-taste-frontend",
+      "repo": "https://github.com/Leonxlnx/taste-skill.git",
+      "subpath": "skills/taste-skill",
+      "ref": "12af471f627f866411b4bd785b19646d3672784c"
+    },
+    {
+      "name": "slideshow",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/slideshow",
+      "ref": "5cbd5ef030284ca0bcb43fbf746e8427b165b994"
+    },
+    {
+      "name": "figma",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/figma",
+      "ref": "5cbd5ef030284ca0bcb43fbf746e8427b165b994"
+    },
+    {
+      "name": "remotion-to-hyperframes",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/remotion-to-hyperframes",
+      "ref": "5cbd5ef030284ca0bcb43fbf746e8427b165b994"
+    },
+    {
+      "name": "eli5",
+      "repo": "https://github.com/DreambigOu/ELI5.git",
+      "subpath": "skills/eli5",
+      "ref": "591c8590fb71174db8229a0d3a0e728eabc99fe2"
+    },
+    {
+      "name": "kami",
+      "repo": "https://github.com/tw93/Kami.git",
+      "subpath": "skills/kami",
+      "ref": "e2e167c17a0646d49504cb030e044bc6cf659cb0"
     }
-  }
+  ]
 }
