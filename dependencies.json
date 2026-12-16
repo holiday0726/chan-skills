@@ -1,0 +1,125 @@
+{
+  "paseo-advisor": {
+    "requires": [
+      "paseo"
+    ],
+    "check": "Paseo 프로필 및 MCP 연결"
+  },
+  "paseo-committee": {
+    "requires": [
+      "paseo"
+    ],
+    "check": "Paseo 프로필 및 MCP 연결"
+  },
+  "paseo-handoff": {
+    "requires": [
+      "paseo"
+    ],
+    "check": "Paseo 프로필 및 MCP 연결"
+  },
+  "scene-video": {
+    "tools": [
+      "python3",
+      "node",
+      "npm",
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "check": "영상 렌더 시 Chrome 또는 Playwright Chromium, npm ci, assets와 scripts 필요"
+  },
+  "officecli": {
+    "tools": [
+      "officecli"
+    ],
+    "check": "파일 형식에 맞는 OfficeCLI 내장 지침을 확인한다."
+  },
+  "hyperframes": {
+    "tools": [
+      "npx"
+    ],
+    "check": "명령은 hyperframes-cli, 효과는 hyperframes-registry, 미디어는 media-use"
+  },
+  "writing-skills": {
+    "requires": [
+      "test-driven-development"
+    ]
+  },
+  "executing-plans": {
+    "requires": [
+      "test-driven-development",
+      "verification-before-completion",
+      "finishing-a-development-branch"
+    ],
+    "check": "격리 작업 시 using-git-worktrees, 오류 시 systematic-debugging"
+  },
+  "writing-plans": {
+    "check": "계획 실행 시 executing-plans 또는 subagent-driven-development"
+  },
+  "brainstorming": {
+    "check": "구현 계획으로 넘어갈 때 writing-plans"
+  },
+  "subagent-driven-development": {
+    "requires": [
+      "finishing-a-development-branch"
+    ],
+    "check": "격리 작업 시 using-git-worktrees"
+  },
+  "systematic-debugging": {
+    "check": "재현 테스트는 test-driven-development, 완료 전 verification-before-completion"
+  },
+  "codebase-memory": {
+    "check": "codebase-memory-mcp 연결과 인덱스"
+  },
+  "orchestration": {
+    "tools": [
+      "orca-ide"
+    ],
+    "check": "현재 세션에서 실행 환경과 위임 권한을 확인한다."
+  },
+  "rigs": {
+    "tools": [
+      "rig"
+    ]
+  },
+  "paseo": {
+    "check": "Paseo MCP 또는 CLI"
+  },
+  "@web-design": {
+    "check": "Claude Design 작업은 시안 또는 연결이 필요하다. frontend-design은 별도 스킬이다.",
+    "visual": true
+  },
+  "@scene-video": {
+    "when": {
+      "scene-video": "MP4 영상",
+      "officecli": "PPTX 발표 자료와 슬라이드 쇼 준비"
+    },
+    "visual": true
+  },
+  "@document": {
+    "requires": [
+      "chan-humanizer"
+    ],
+    "when": {
+      "officecli": "Office 파일 작성·수정·검수",
+      "archify": "시스템 구성도와 흐름도",
+      "anatomy": "물리 구조도",
+      "diagram-design": "업무 도표"
+    },
+    "visual": true
+  },
+  "@visualization": {
+    "when": {
+      "archify": "시스템 구성도와 흐름도",
+      "anatomy": "물리 구조도",
+      "diagram-design": "업무 도표",
+      "visualize": "대화형 실험"
+    },
+    "visual": true
+  },
+  "@creative": {
+    "visual": true
+  },
+  "@hyperframes": {
+    "visual": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "create-proposal": ["@thinking", "@visualization", "@document"],
+  "create-website": ["@web-design", "@quality"],
+  "build-web-service": [
+    "@thinking",
+    "@web-design",
+    "@development",
+    "@simplify",
+    "@quality"
+  ],
+  "product-launch": [
+    "@document",
+    "@creative",
+    "@web-design",
+    "@hyperframes",
+    "@document"
+  ],
+  "create-document": ["@document"],
+  "create-diagram": ["@visualization"],
+  "code-review": ["@quality", "@simplify"]
+}

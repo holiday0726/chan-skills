@@ -1,0 +1,123 @@
+{
+  "@scene-video": [
+    "스토리보드",
+    "씬비디오",
+    "scene-video",
+    "ppsx",
+    "장면별",
+    "장면 수정",
+    "3d 영상",
+    "장면 영상"
+  ],
+  "@hyperframes": [
+    "hyperframes",
+    "하이퍼프레임",
+    "모션그래픽",
+    "html 영상",
+    "뮤직비디오"
+  ],
+  "@web-design": [
+    "웹사이트",
+    "랜딩페이지",
+    "claude design",
+    "홈페이지",
+    "웹 디자인",
+    "웹페이지",
+    "web-design"
+  ],
+  "@document": [
+    "문서",
+    "보고서",
+    "pptx",
+    "제안서",
+    "엑셀",
+    "워드",
+    "문장 교정",
+    "문체 교정",
+    "문장 다듬",
+    "글 다듬",
+    "맞춤법",
+    "퇴고",
+    "chan-humanizer",
+    "officecli",
+    "office 파일",
+    "docx",
+    "xlsx",
+    "파워포인트",
+    "프레젠테이션",
+    "document"
+  ],
+  "@creative": [
+    "썸네일",
+    "인스타그램",
+    "이미지 생성",
+    "브랜딩",
+    "creative"
+  ],
+  "@visualization": [
+    "다이어그램",
+    "시각화",
+    "아키텍처",
+    "구조도",
+    "구성도",
+    "시스템 흐름",
+    "archify",
+    "도식",
+    "visualization"
+  ],
+  "@development": [
+    "기능 개발",
+    "코드 구현",
+    "기능 추가",
+    "development"
+  ],
+  "@quality": [
+    "디버깅",
+    "코드 리뷰",
+    "오류 분석",
+    "quality"
+  ],
+  "@thinking": [
+    "의사결정",
+    "아이디어",
+    "요구사항",
+    "thinking"
+  ],
+  "@simplify": [
+    "간소화",
+    "기술 부채",
+    "simplify"
+  ],
+  "@agent-team": [
+    "작업 인계",
+    "멀티 에이전트",
+    "병렬 개발",
+    "agent-team"
+  ],
+  "@agent-ops": [
+    "세션 관리",
+    "에이전트 모니터링",
+    "agent-ops"
+  ],
+  "@knowledge": [
+    "지식 정리",
+    "쉽게 설명",
+    "knowledge"
+  ],
+  "@skill-tools": [
+    "스킬 검색",
+    "스킬 설치",
+    "스킬 제작",
+    "skill-tools"
+  ],
+  "@openai-dev": [
+    "openai api",
+    "openai sdk",
+    "openai-dev"
+  ],
+  "@security": [
+    "보안 점검",
+    "보안 검토",
+    "security"
+  ]
+}
