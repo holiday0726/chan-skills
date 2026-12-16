@@ -13,7 +13,9 @@ Node.js 20 이상에서 `npx github:holiday0726/chan-skills <명령>`으로 실�
 | `provider list` | provider별 활성 상태와 대상 경로를 표시한다. |
 | `provider enable <id>` / `provider disable <id>` | 현재 범위에 설정을 저장하고 해당 provider의 설치 항목을 연결하거나 관리 링크를 해제한다. |
 
-읽기 전용 조회 명령 `recommend <작업 설명>`, `show <이름...>`, `scan`, `workflow [이름]`은 패키지의 `catalog/cli.mjs`로 전달한다. 조회 범위는 `--project` 또는 `--project=<경로>`로 지정할 수 있다.
+읽기 전용 조회 명령 `recommend <작업 설명>`, `show <이름...>`, `scan`, `workflow [이름]`은 `node catalog/cli.mjs <명령> ...인수`로 실행한다. 패키지 안의 실행 파일을 사용하고 현재 작업 디렉터리, 인수, 표준 입출력과 종료 코드를 그대로 전달한다. 조회 범위는 `--project` 또는 `--project=<경로>`로 지정할 수 있다.
+
+`@document` 사용에는 `chan-humanizer`가 필수다. `install @document`는 묶음만 설치하고 이 요구 사항을 안내한다. 필요한 경우 같은 `--project` 및 `--provider` 옵션으로 `chan-skills install chan-humanizer`를 별도 실행한다.
 
 이름을 생략하면 범위 내 전체가 대상이다. `@document`는 `hub-document`로 해석한다. `--dry-run`은 쓰기와 외부 다운로드 없이 계획을 표시한다. `--provider <id>`는 해당 실행에만 적용하며 반복할 수 있다. 기본 연결 대상은 활성 provider, unlink와 doctor의 기본 검사 대상은 모든 provider다.
 

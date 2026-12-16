@@ -37,15 +37,14 @@ function setup(t) {
   const env = { ...process.env, HOME: home, USERPROFILE: home, TMPDIR: tmp, TEMP: tmp, TMP: tmp }
   for (const key of Object.keys(env)) if (/^(GIT_|CHAN_SKILLS_HOME$)/i.test(key)) delete env[key]
   function cli(...args) {
-    const fail = args[0] === 1
-    if (fail) args.shift()
+    const expected = typeof args[0] === 'number' ? args.shift() : 0
     const log = path.join(tmp, 'cli.log')
     const fd = fs.openSync(log, 'w')
     try {
       const result = spawnSync(process.execPath, [path.join(pkg, 'bin/chan-skills.js'), ...args],
         { env, cwd: project, timeout: 15000, stdio: ['ignore', fd, fd] })
       if (result.error) throw result.error
-      assert.equal(result.status, fail ? 1 : 0, args.join(' ') + '\n' + read(log))
+      assert.equal(result.status, expected, args.join(' ') + '\n' + read(log))
       return read(log)
     } finally {
       fs.closeSync(fd)
@@ -53,6 +52,31 @@ function setup(t) {
   }
   return { cli, tmp, home, project, source, pkg, store, dest, env }
 }
+
+test('catalog commands pass argv unchanged to the packaged entry point and preserve its exit code', t => {
+  const { cli, pkg } = setup(t)
+  const entry = path.join(pkg, 'catalog/cli.mjs')
+  write(entry, `console.log(JSON.stringify(process.argv.slice(1)))
+process.exitCode = 37
+`)
+  const help = cli('--help')
+  for (const command of ['show', 'recommend', 'scan', 'workflow']) {
+    assert.ok(help.includes(command))
+    const args = [command, '문서 작업', '@document', '--project=project with spaces']
+    assert.deepEqual(JSON.parse(cli(37, ...args)), [entry, ...args])
+  }
+})
+
+test('document installation explains its prerequisite without installing it', t => {
+  const { cli, pkg, dest, env } = setup(t)
+  env.PATH = pkg
+  fs.copyFileSync(path.join(root, 'external.json'), path.join(pkg, 'external.json'))
+  assert.match(cli('--help'), /chan-humanizer.*필수/)
+  assert.match(cli('install', '@document'), /chan-humanizer.*필수.*install chan-humanizer/)
+  assert.ok(exists(dest))
+  assert.ok(!exists(path.join(path.dirname(dest), 'chan-humanizer')))
+  assert.doesNotMatch(cli('install', 'style'), /chan-humanizer/)
+})
 
 test('help, catalog, invalid arguments and dry runs leave no state', t => {
   const { cli, home, dest } = setup(t)

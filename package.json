@@ -9,6 +9,6 @@
   "files": [
     "bin", "lib", "providers", "bundles", "preferences", "overlays",
     "external.json", "routes.json", "dependencies.json", "workflows", "CONTRACT.md",
-    "catalog/*.mjs", "catalog/visual-design.md"
+    "catalog/cli.mjs", "catalog/discovery.mjs", "catalog/visual-design.md"
   ]
 }

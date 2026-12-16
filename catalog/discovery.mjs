@@ -1,4 +1,4 @@
-import { accessSync, constants, readFileSync, readdirSync, statSync } from 'node:fs'
+import { accessSync, constants, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { delimiter, isAbsolute, join, relative, sep } from 'node:path'
 
@@ -29,10 +29,17 @@ export function hasExecutable(name) {
     .some(dir => dir && suffixes.some(ext => accessible(join(dir, name + ext), constants.X_OK)))
 }
 
-function inScope(entry, cwd) {
+function inScope(entry, realCwd) {
   if (entry.scope === 'user') return true
   if (typeof entry.projectPath !== 'string' || !isAbsolute(entry.projectPath)) return false
-  const path = relative(entry.projectPath, cwd)
+  let project
+  try {
+    project = realpathSync(entry.projectPath)
+  } catch {
+    // Stale or inaccessible registry entries cannot establish project scope.
+    return false
+  }
+  const path = relative(project, realCwd)
   return path !== '..' && !path.startsWith('..' + sep) && !isAbsolute(path)
 }
 
@@ -71,11 +78,12 @@ export function discover(cwd, projectOnly) {
   for (const dir of [...common, '.gemini/antigravity/skills', '.codex/skills/.system']) {
     collect(join(home, dir), dir)
   }
+  const realCwd = realpathSync(cwd)
   for (const [id, entries] of Object.entries(registeredPlugins(home))) {
     if (!Array.isArray(entries)) continue
     for (const entry of entries) {
       if (typeof entry?.installPath !== 'string' || !isAbsolute(entry.installPath)) continue
-      if (inScope(entry, cwd)) collect(join(entry.installPath, 'skills'), 'claude-plugin', id.split('@')[0])
+      if (inScope(entry, realCwd)) collect(join(entry.installPath, 'skills'), 'claude-plugin', id.split('@')[0])
     }
   }
   const synced = join(home, '.claude/skills/synced')

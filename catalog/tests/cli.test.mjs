@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { closeSync, mkdtempSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { closeSync, mkdtempSync, mkdirSync, openSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -122,6 +122,7 @@ test('scan keeps duplicate sources, prefers project skills, and respects plugin 
   write('.agents/skills/humanizer/SKILL.md')
   write('plugin/skills/explain/SKILL.md')
   write('unrelated/skills/private/SKILL.md')
+  mkdirSync(join(home, 'proj'))
   write('.claude/plugins/installed_plugins.json', JSON.stringify({ plugins: {
     'example@local': [{ scope: 'project', projectPath: join(home, 'project'), installPath: join(home, 'plugin') }],
     'other@local': [{ scope: 'project', projectPath: join(home, 'proj'), installPath: join(home, 'unrelated') }],
@@ -129,10 +130,23 @@ test('scan keeps duplicate sources, prefers project skills, and respects plugin 
   const scan = output('scan')
   assert.match(scan, /^explain project.*codex.*example/m)
   assert.ok(scan.includes(join(home, 'plugin/skills/explain/SKILL.md')))
-  assert.doesNotMatch(scan, /private|hub-document|humanizer/)
+  assert.doesNotMatch(scan, /^(?:private|hub-document|humanizer) /m)
   assert.match(output('show', 'explain'), /project.*\.agent/)
   assert.match(output('show', 'example:explain'), /plugin.*example/)
   assert.doesNotMatch(output('scan', '--project'), /codex|example/)
+})
+
+test('scan resolves project aliases and skips missing project roots', t => {
+  const { home, output, write } = fixture(t)
+  const alias = join(home, 'alias')
+  symlinkSync(join(home, 'project'), alias, process.platform === 'win32' ? 'junction' : 'dir')
+  write('plugin/skills/visible/SKILL.md')
+  write('stale/skills/hidden/SKILL.md')
+  write('.claude/plugins/installed_plugins.json', JSON.stringify({ plugins: {
+    'stale@local': [{ scope: 'project', projectPath: join(home, 'missing'), installPath: join(home, 'stale') }],
+    'linked@local': [{ scope: 'project', projectPath: alias, installPath: join(home, 'plugin') }],
+  } }))
+  assert.match(output('scan'), /^visible claude-plugin\/linked [^\n]+$/)
 })
 
 test('bad requests fail without an exception trace', t => {

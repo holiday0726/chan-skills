@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { check, skillName } from '../lib/files.js'
 import { run } from '../lib/commands.js'
@@ -27,11 +29,17 @@ const help = `사용법: chan-skills <명령> [이름] [옵션]
   -h, --help               도움말 표시
 
 대상: ${providerIds.join(', ')} (기본 agents)
-이름 생략 시 전체 선택. 예: chan-skills install @document --project`
+이름 생략 시 전체 선택. 예: chan-skills install @document --project
+@document 사용에는 chan-humanizer가 필수입니다. 같은 범위에 별도로 설치하세요.`
 
 function main(args) {
   if (['recommend', 'show', 'scan', 'workflow'].includes(args[0])) {
-    return import('../catalog/cli.mjs')
+    const entry = fileURLToPath(new URL('../catalog/cli.mjs', import.meta.url))
+    const child = spawnSync(process.execPath, [entry, ...args], { stdio: 'inherit' })
+    if (child.error) throw child.error
+    if (child.signal) return process.kill(process.pid, child.signal)
+    process.exitCode = child.status
+    return
   }
   const projectAt = args.findIndex(arg => arg === '--project' || arg.startsWith('--project='))
   if (projectAt >= 0 && args[projectAt] === '--project') {
