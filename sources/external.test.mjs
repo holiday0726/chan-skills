@@ -17,11 +17,17 @@ async function fixture(t) {
     fs.rmSync(tmp, { recursive: true, force: true })
   })
   const git = async (...args) => (await exec('git', args, { cwd: tmp })).stdout.trim()
-  process.env = { ...env, HOME: tmp, TMPDIR: tmp, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: os.devNull }
+  process.env = {
+    ...env, HOME: tmp, TMPDIR: tmp, GIT_CONFIG_NOSYSTEM: '1',
+    GIT_CONFIG_GLOBAL: path.join(tmp, 'no-global.gitconfig'),
+  }
   for (const key of Object.keys(env)) {
     if (/^GIT_/i.test(key) && !['GIT_CONFIG_NOSYSTEM', 'GIT_CONFIG_GLOBAL'].includes(key)) delete process.env[key]
   }
+  // Reading the simulated user's global config would make Git fail.
+  fs.writeFileSync(path.join(tmp, '.gitconfig'), '[invalid')
   await git('init', '--quiet', '--bare', repo)
+  assert.equal(fs.existsSync(process.env.GIT_CONFIG_GLOBAL), false)
   await git('-C', repo, 'config', 'uploadpack.allowFilter', 'true')
   await git('-C', repo, 'config', 'uploadpack.allowAnySHA1InWant', 'true')
   const task = exec('git', ['-C', repo, 'fast-import', '--quiet'])
@@ -56,7 +62,8 @@ test('HTTPS fetches only selected blobs in one batch and rejects links before fe
   fs.writeFileSync(path.join(tmp, 'git'), `#!/bin/sh
 set -eu
 export PATH="$ORIGINAL_PATH"
-test "$GIT_CONFIG_GLOBAL" = /dev/null
+test "$(dirname "$GIT_CONFIG_GLOBAL")" -ef .
+test ! -e "$GIT_CONFIG_GLOBAL"
 test "$GIT_CONFIG_NOSYSTEM" = 1
 test "$GIT_ALLOW_PROTOCOL" = https
 if printenv GIT_DIR >/dev/null; then exit 1; fi
